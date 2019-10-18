@@ -1,0 +1,1 @@
+\Bitrix\Main\Diag\Debug::writeToFile($request->getPost('step'),"step2".date('d-m-Y H:i:s'),'/log_parser.txt');
