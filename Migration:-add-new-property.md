@@ -1,4 +1,4 @@
-`require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_before.php");
+require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_before.php");
 \Bitrix\Main\Loader::includeModule('iblock');
 
 const PROP_CODE = 'PHONE';
@@ -24,4 +24,4 @@ if (empty($existedProp)) {
         echo "Error: ".$el->LAST_ERROR;
 }
 else
-    echo "Property ".PROP_CODE." exists";`
+    echo "Property ".PROP_CODE." exists";
