@@ -1,27 +1,61 @@
-require($_SERVER["DOCUMENT_ROOT"] . "/bitrix/modules/main/include/prolog_before.php");
-\Bitrix\Main\Loader::includeModule('iblock');
+use \Bitrix\Iblock\PropertyTable;
 
-const PROP_CODE = 'PHONE';
-$ib = Bitrix\Iblock\IblockTable::getList(['filter' => ['=CODE' => 'reviews'], 'select' => ['ID']])->fetch();
+$APPLICATION->SetTitle('Новая страница');
+$APPLICATION->SetPageProperty('title', '');
+$APPLICATION->SetPageProperty('description', '');
 
-$existedProp = Bitrix\Iblock\PropertyTable::GetList(['filter' => ['=IBLOCK_ID' => $ib['ID'], '=CODE' => PROP_CODE]])->fetch();
+\Bitrix\Main\Loader::IncludeModule("iblock");
 
-if (empty($existedProp)) {
-    $arFields = [
-        "NAME" => "Номер телефона",
-        "ACTIVE" => "Y",
-        "SORT" => "500",
-        "CODE" => "PHONE",
-        "PROPERTY_TYPE" => "S",
-        "IBLOCK_ID" => $ib['ID'],
-        "WITH_DESCRIPTION" => "Y",
-    ];
+function create_iblock_props()
+{
+    $propsCount = PropertyTable::getCount(['=CODE' => ['SORT_AVERAGE_CHECK', 'DONT_RECOUNT_SORT']]);
+    d($propsCount);
+    if ($propsCount <= 0)
+    {
+        $ibp = new CIBlockProperty;
 
-    $iblockproperty = new CIBlockProperty;
-    if($PropertyID = $iblockproperty->Add($arFields))
-        echo('Done! Property ID = '.$PropertyID);
+        $arProps[] = Array(
+            "NAME" => "Не пересчитывать сортировку",
+            "ACTIVE" => "Y",
+            "SORT" => 510,
+            "CODE" => "DONT_RECOUNT_SORT",
+            "PROPERTY_TYPE" => "L",
+            "LIST_TYPE" => "C",
+            "FILTRABLE" => "Y",
+            "VALUES" => array(
+                array(
+                    'SORT' => 10,
+                    "VALUE" => "Да",
+                    'XML_ID' => 'Y'
+                ),
+            ),
+            "IBLOCK_ID" => CATALOG_IBLOCK_ID
+        );
+        $arProps[] = Array(
+            "NAME" => "Сортировка по среднему чеку",
+            "ACTIVE" => "Y",
+            "SORT" => 511,
+            "CODE" => "SORT_AVERAGE_CHECK",
+            "PROPERTY_TYPE" => "S",
+            "IBLOCK_ID" => CATALOG_IBLOCK_ID
+        );
+        foreach($arProps as $arFields)
+        {
+            $propId = $ibp->Add($arFields);
+            if ($propId > 0)
+            {
+                $arFields["ID"] = $propId;
+                $arCommonProps[$arFields["CODE"]] = $arFields;
+                echo "&mdash; Добавлено свойство ".$arFields["NAME"]."<br />";
+            }
+            else
+                echo "&mdash; Ошибка добавления свойства ".$arFields["NAME"]."<br />";
+        }
+    }
     else
-        echo "Error: ".$el->LAST_ERROR;
+        echo "&mdash; Для данного инфоблока уже существуют свойства<br />";
+
+    return $arProps;
 }
-else
-    echo "Property ".PROP_CODE." exists";
+
+create_iblock_props();
