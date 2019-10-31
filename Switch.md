@@ -1,4 +1,4 @@
-`switch ($status){
+```switch ($status){
             case 'N':
                 $result = '0';
                 break;
@@ -11,4 +11,4 @@
             default :
                 $result = '10';
                 break;
-        }`
+        }```
