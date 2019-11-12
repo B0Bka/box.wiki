@@ -1,10 +1,12 @@
+```
             $iblock_id = \Bitrix\Iblock\IblockTable::getList([
                 'filter' => [
                     'CODE' => 'site_reviews'
                 ],
                 'select' => ['ID']
             ])->fetch()['ID'];
-
+```
+```
             $property_id = \Bitrix\Iblock\PropertyTable::getList([
                 'filter' => [
                     'CODE'      => 'EMAIL_FIELD',
@@ -12,3 +14,27 @@
                 ],
                 'select' => ['ID']
             ])->fetch()['ID'];
+```
+```
+        $entitySingleProperties = \Bitrix\Main\Entity\Base::compileEntity(
+            sprintf('PROPS_SINGLE_%s', $iblock['ID']),
+            [
+                'IBLOCK_ELEMENT_ID' => ['data_type' => 'integer'],
+                'PROPERTY_'.$productProps[$propCode] => ['data_type' => 'integer'],
+                'VALUE' => ['data_type' => 'integer']
+            ],
+            [
+                'table_name' => 'b_iblock_element_prop_s'.$iblock['ID'],
+            ]
+        );
+
+        $q = \Bitrix\Iblock\ElementTable::query();
+        $arSupplier = $q->setSelect(['CHECKED_BY_SPECIALIST' => 'CHECKED_BY_SPECIALIST_PROP.'.'PROPERTY_'.$productProps[$propCode]])
+            ->setFilter(['=IBLOCK_ID' => $iblock['ID'], '=ACTIVE' => 'Y', '=XML_ID' => $xmlId])
+            ->setCacheTtl(43200)
+            ->cacheJoins(true)
+            ->registerRuntimeField(new Reference('CHECKED_BY_SPECIALIST_PROP', $entitySingleProperties,
+            Query::filter()
+                ->whereColumn('ref.IBLOCK_ELEMENT_ID', 'this.ID')
+            ))->exec()->fetch();
+```
