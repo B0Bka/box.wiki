@@ -4,3 +4,4 @@
 
 ## Debug
 * [File](https://github.com/B0Bka/box/wiki/Debug)
+* [Execution time](https://github.com/B0Bka/box/wiki/Debug:-Execution-time)
