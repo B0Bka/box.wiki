@@ -1,3 +1,4 @@
+```
 use \Bitrix\Iblock\PropertyTable;
 
 $APPLICATION->SetTitle('Новая страница');
@@ -59,3 +60,4 @@ function create_iblock_props()
 }
 
 create_iblock_props();
+```
