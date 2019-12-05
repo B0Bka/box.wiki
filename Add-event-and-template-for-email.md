@@ -1,4 +1,4 @@
-
+```
 global $APPLICATION;
 
 $info = array();
@@ -152,5 +152,4 @@ foreach ($eventMessagesFields as $eventMessageField) {
 
 }
 
-echo ("<br>\n");
-echo implode("<br>\n", $info);
+```
