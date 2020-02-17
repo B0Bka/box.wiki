@@ -37,4 +37,16 @@
             Query::filter()
                 ->whereColumn('ref.IBLOCK_ELEMENT_ID', 'this.ID')
             ))->exec()->fetch();
+
+PARENT SECTIONS
+        $q = \Bitrix\Iblock\SectionTable::query();
+        $section = $q->setSelect(['LEFT_MARGIN', 'RIGHT_MARGIN'])
+            ->setFilter(['=ID' => $sectionId, '=IBlOCK_ID' => CATALOG_IBLOCK_ID])
+            ->exec()->fetch();
+
+        $parentsQuery = \Bitrix\Iblock\SectionTable::query();
+        $parents = $parentsQuery->setFilter(['<LEFT_MARGIN' => $section['LEFT_MARGIN'], '>RIGHT_MARGIN' => $section['RIGHT_MARGIN'], '=IBlOCK_ID' => CATALOG_IBLOCK_ID])
+            ->setSelect(['ID', 'NAME'])
+            ->setOrder(['LEFT_MARGIN' => 'ASC'])
+            ->exec()->fetchAll();
 ```
