@@ -1,4 +1,4 @@
-`
+``
     private function isOrderQuick(int $orderId) : bool
     {
         $q = \Bitrix\Sale\Internals\OrderPropsValueTable::query()
@@ -12,4 +12,4 @@
             
         return (bool) ($q->exec()->getSelectedRowsCount() > 0);
     }
-`
+``
