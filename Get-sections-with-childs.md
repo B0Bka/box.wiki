@@ -1,5 +1,4 @@
-`
-    protected function getSections($sectionId)
+`protected function getSections($sectionId)
     {
         $result = [];
         $leftMargin = 0;
@@ -52,5 +51,4 @@
         }
 
         return $result;
-    }
-`
+    }`
