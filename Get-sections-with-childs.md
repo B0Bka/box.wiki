@@ -1,4 +1,4 @@
-``
+`
     protected function getSections($sectionId)
     {
         $result = [];
@@ -53,4 +53,4 @@
 
         return $result;
     }
-``
+`
